@@ -48,3 +48,7 @@ jobs:
           DB_URL: jdbc:postgresql://localhost:5432/jobzey_auth_test
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          JWT_ACCESS_TOKEN_EXPIRATION: 900000
+          EMAIL_SERVICE_BASE_URL: https://jobzey-v2-email-service.onrender.com
+          FRONTEND_BASE_URL: http://localhost:3000
