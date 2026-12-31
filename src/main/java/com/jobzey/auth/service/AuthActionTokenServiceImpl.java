@@ -6,6 +6,9 @@ import java.time.OffsetDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
+
+import com.jobzey.auth.enums.AuthErrorCodeEnum;
+import com.jobzey.auth.exceptions.InvalidOrExpiredActionTokenException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.jobzey.auth.entity.AuthActionTokenEntity;
@@ -48,10 +51,10 @@ public class AuthActionTokenServiceImpl implements AuthActionTokenService {
     public AuthUserEntity validateAndConsumeToken(String rawToken, AuthActionTokenTypeEnum tokenType) {
         String tokenHash = hashToken(rawToken);
         AuthActionTokenEntity tokenEntity = authActionTokenRepository.findByTokenHash(tokenHash)
-                        .orElseThrow(() -> new IllegalArgumentException("Invalid or expired action token"));
+                        .orElseThrow(() -> new InvalidOrExpiredActionTokenException("Invalid or Expired Action Token", AuthErrorCodeEnum.INVALID_OR_ACTION_TOKEN_EXPIRED));
         OffsetDateTime now = OffsetDateTime.now();
         if (tokenEntity.getTokenType() != tokenType || tokenEntity.getConsumedAt() != null || tokenEntity.getRevokedAt() != null || !tokenEntity.getExpiresAt().isAfter(now)) {
-            throw new IllegalArgumentException("Invalid or expired action token");
+            throw new InvalidOrExpiredActionTokenException("Invalid or Expired Action Token", AuthErrorCodeEnum.INVALID_OR_ACTION_TOKEN_EXPIRED);
         }
         // Mark token as consumed
         tokenEntity.setConsumedAt(now);

@@ -50,4 +50,10 @@ public class AuthUserServiceImpl implements AuthUserService {
         AuthUserEntity user = authUserRepository.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found"));
         user.setLastLoginAt(OffsetDateTime.now());
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<AuthUserEntity> findById(UUID userId) {
+        return authUserRepository.findById(userId);
+    }
 }

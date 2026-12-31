@@ -10,4 +10,6 @@ public interface AuthUserService {
     Optional<AuthUserEntity> findByEmail(String email);
 
     void updateLastLogin(UUID userId);
+
+    Optional<AuthUserEntity> findById(UUID userId);
 }
